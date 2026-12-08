@@ -13,9 +13,10 @@ class Ball{
     // Challenge 6: Add the event listener to make the ball disappear and increase the score
     this.obj.addEventListener("click",()=> {
       this.flag = true;
-      score +1
+      hit ++;
+      this.remove();
     })
-
+    score.setAttribute("value",'Score:${hit}');
     this.obj.setAttribute("position",{x:this.x, y:this.y, z:this.z});
     scene.append(this.obj);
   }
@@ -37,7 +38,7 @@ class Ball{
     shot(){
       if(this.flag){
         this.obj.setAttribute(opasity,0);
-        score +=1
+        hit ++;
       }
     }
 }
