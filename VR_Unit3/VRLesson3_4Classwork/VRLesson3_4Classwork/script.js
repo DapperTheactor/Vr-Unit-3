@@ -26,7 +26,7 @@ window.addEventListener("DOMContentLoaded",function() {
 })
 
 function countdown(){
-  score_text.setAttribute("value",`score: ${s}`);
+  score_text.setAttribute("value",`score: ${hit}`);
   s++;
   setTimeout(countdown,1000);
 }
