@@ -29,8 +29,11 @@ class Rocket{
     this.z = z;
     this.dy =0.05;
     this.flag = false;
+    this.hit = 0;
     this.obj.addEventListener("click",()=> {
       this.flag = true;
+      this.hit--;
+      score.setAttribute("value",`score: ${this.hit}`);
     })
   }
   launch(){
@@ -38,6 +41,7 @@ class Rocket{
     this.y += this.dy;
     this.obj.setAttribute("position",{x:this.x , y:this.y ,z:this.z});
     this.obj.setAttribute("rotation",{x:this.x , y:this.y ,z:this.z});
+    this.obj.setAttribute("opacity",0);
   }
 }
 }

@@ -3,16 +3,42 @@ let rockets = [];
 let ufos =[];
 let dart;
 let camera;
+let enemies = []
+let ammo_boxes = []
+let ammo_count = 3
+let enemy_killed = 0;
+let time_text
+let t = 60
+let hit = 1;
+let s = 0;
+
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene"); 
   camera = document.querySelector("a-camera");
+  time_text = document.getElementById("time");
+  score = document.getElementById("score");
 
-window.onclick = ()=>{
-    dart = new Dart();
-  } 
+// this code is use to call the dart when ammo is 0 then wit does not call it  
+  window.addEventListener("keydown",function(e){
 
+    if(e.key == " " && ammo_count > 0  ){
+      dart = new Dart();
+      ammo_count--;
+    }
+  })
+  
+function countdown(){
+  score_text.setAttribute("value",`score: ${hit}`);
+  s++;
+  setTimeout(countdown,1000);
+}
 
+function countdown(){
+  time_text.setAttribute("value",`Time: ${t}`);
+  t--;
+  setTimeout(countdown,1000);
+}
 
     for(let i =0; i < 100; i++){
     let x = rnd(-100,100);
@@ -32,26 +58,24 @@ window.onclick = ()=>{
     ufos.push(ufo);
   }
 
-
-
-
   loop();
 })
 
 function loop(){
  for(let rocket of rockets){
-  if(dart && distance(rocket.obj,dart.obj) < 2){
+  if(dart && distance(rocket.obj,dart.obj) < 1){
       rocket.obj.setAttribute("opacity",0);
   rocket.launch();
  }
 }
 
 if(dart){
-    dart.fly();
+    dart.fire();
   }
 
  for(let ufo of ufos){
   ufo.invade();
+  loop()
  }
   window.requestAnimationFrame( loop );
 }
