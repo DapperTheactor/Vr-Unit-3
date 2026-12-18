@@ -32,6 +32,7 @@ class Ufo {
     this.obj.append(dome)
 
     scene.append( this.obj );
+    this.hit = 0;
     this.obj.addEventListener("click",()=> {
       this.flag = true;
     })
