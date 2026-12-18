@@ -19,26 +19,20 @@ window.addEventListener("DOMContentLoaded",function() {
   time_text = document.getElementById("time");
   score = document.getElementById("score");
 
-// this code is use to call the dart when ammo is 0 then wit does not call it  
-  window.addEventListener("keydown",function(e){
+ window.onclick = ()=>{
+    dart = new Dart();
+  } 
 
-    if(e.key == " " && ammo_count > 0  ){
-      dart = new Dart();
-      ammo_count--;
-    }
-  })
-  
 function countdown(){
   score_text.setAttribute("value",`score: ${hit}`);
   s++;
-  setTimeout(countdown,1000);
 }
 
-function countdown(){
-  time_text.setAttribute("value",`Time: ${t}`);
-  t--;
-  setTimeout(countdown,1000);
-}
+// function countdown(){
+//   time_text.setAttribute("value",`Time: ${t}`);
+//   t--;
+//   setTimeout(countdown,1000);
+// }
 
     for(let i =0; i < 100; i++){
     let x = rnd(-100,100);
@@ -64,13 +58,13 @@ function countdown(){
 function loop(){
  for(let rocket of rockets){
   if(dart && distance(rocket.obj,dart.obj) < 1){
-      rocket.obj.setAttribute("opacity",0);
+      rocket.remove();
   rocket.launch();
  }
 }
 
 if(dart){
-    dart.fire();
+    dart.fly();
   }
 
  for(let ufo of ufos){

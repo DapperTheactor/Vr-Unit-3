@@ -14,7 +14,7 @@ class Dart{
     this.dx = v_xz * Math.sin(theta);
     this.dy = v * Math.sin(phi);
   }
-  fire(){
+  fly(){
 
     this.obj.object3D.position.x += this.dx;
     this.obj.object3D.position.y += this.dy;
