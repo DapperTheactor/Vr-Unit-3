@@ -1,5 +1,5 @@
 let rnd = (l,u) => Math.random() * (u-l) + l
-let scene, camera, bullet, enemies = [], ammo_count = 20, blocks = [] ;
+let scene, camera, bullet, enemies = [], ammo_count = 20, blocks = [],rockets = [],ufos =[] ;
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene");
@@ -18,6 +18,25 @@ for(let i = 0; i < 40; i++){
     let z = rnd(-100,100);
     blocks.push(new Block(x,z));
   }
+
+for(let i =0; i < 100; i++){
+    let x = rnd(-20,50);
+    let y = rnd(0,0)
+    let z = rnd(-20,50);
+    let speed = rnd(2,6) / 100;
+    rocket = new Rocket(x,y,z);
+    rockets.push(rocket);
+  }
+
+for(let i =0; i < 100; i++){
+    let x = rnd(-20,50);
+    let y = rnd(20,40)
+    let z = rnd(-20,50);
+    let speed = rnd(2,6) / 100;
+    ufo = new Ufo(x,y,z);
+    ufos.push(ufo);
+  }
+
   setTimeout(loop,100);
 
   setTimeout(countdown,100);
@@ -39,6 +58,18 @@ function loop(){
     }
   }
 
+  for(let rocket of rockets){
+   if(rocket && distance(rocket.obj,camera.obj) < 1.7){
+     rocket.launch();
+    }
+  }
+
+for(let ufo of ufos){
+   if(ufo && distance(ufo.obj,bullet.obj) < 1.7){
+     ufo.invade();
+     bullet.obj.setAttribute("opacity",0);
+    }
+  }
   window.requestAnimationFrame(loop);
 }
 
