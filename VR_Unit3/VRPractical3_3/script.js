@@ -21,7 +21,7 @@ for(let i = 0; i < 40; i++){
 
 for(let i =0; i < 100; i++){
     let x = rnd(-20,50);
-    let y = rnd(0,0)
+    let y = 0
     let z = rnd(-20,50);
     let speed = rnd(2,6) / 100;
     rocket = new Rocket(x,y,z);
@@ -51,6 +51,7 @@ function loop(){
     bullet.fire();
   }
  
+
    for(let block of blocks){
     if(bullet && distance(block.obj,bullet.obj) < 1){
       block.obj.setAttribute("opacity",0);
@@ -58,18 +59,22 @@ function loop(){
     }
   }
 
+
   for(let rocket of rockets){
-   if(rocket && distance(rocket.obj,camera.obj) < 1.7){
+   if(rocket && distance(rocket.obj,camera) < 1.7){
      rocket.launch();
     }
   }
 
+
 for(let ufo of ufos){
-   if(ufo && distance(ufo.obj,bullet.obj) < 1.7){
+   if(Bullet && distance(bullet.obj,ufo.obj) < 1.7){
      ufo.invade();
      bullet.obj.setAttribute("opacity",0);
     }
   }
+
+
   window.requestAnimationFrame(loop);
 }
 
